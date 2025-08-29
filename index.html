@@ -1019,13 +1019,17 @@
             };
 
             // Update parameters when inputs change
-            heatCapacityInput.addEventListener('change', () => testParameters.heatCapacity = parseFloat(heatCapacityInput.value));
+            heatCapacityInput.addEventListener('change', () => {
+                testParameters.heatCapacity = parseFloat(heatCapacityInput.value);
+                if (tensileChart.data.datasets[0].data.length > 0) {
+                    heatValue.textContent = (parseFloat(detaTvalue.textContent) * testParameters.heatCapacity).toFixed(3);
+                }
+            });
             chartDurationInput.addEventListener('change', () => testParameters.chartDuration = parseInt(chartDurationInput.value));
             ignDurationInput.addEventListener('change', () => testParameters.ignDuration = parseInt(ignDurationInput.value));
             ignPowerInput.addEventListener('change', () => testParameters.ignPower = parseInt(ignPowerInput.value));
             stirDurationInput.addEventListener('change', () => testParameters.stirDuration = parseInt(stirDurationInput.value));
             stirSpeedInput.addEventListener('change', () => testParameters.stirSpeed = parseInt(stirSpeedInput.value));
-
             //----------------------------------------------------------------------------------------------  
             function showTab(panelId) {
                 tabButtons.forEach(button => button.classList.remove('active'));
@@ -1392,9 +1396,9 @@
                         tensileChart.data.datasets[0].data = parsedData.data;
                         tensileChart.update();
                         alert('Chart data loaded successfully!');
-                        durationValue.textContent = tensileChart.data.datasets[0].data.length-1;
+                        durationValue.textContent = tensileChart.data.datasets[0].data.length - 1;
                         tempMin = tensileChart.data.datasets[0].data[0];
-                        tempMax = tensileChart.data.datasets[0].data[tensileChart.data.datasets[0].data.length-1];
+                        tempMax = tensileChart.data.datasets[0].data[tensileChart.data.datasets[0].data.length - 1];
                         tmaxValue.textContent = tempMax.toFixed(2);
                         tminValue.textContent = tempMin.toFixed(2);
                         detaTvalue.textContent = (tempMax - tempMin).toFixed(2);
